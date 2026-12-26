@@ -1,128 +1,55 @@
-# 🧩 Cybersecurity Implementation Plan – CSIA 485 Capstone (Project 2)
+# Cybersecurity implementation plan
 
-This repository presents the **Cybersecurity Implementation Plan** for Padgett-Beale Financial Services (PBI-FS), developed as part of my capstone for **CSIA 485: Cybersecurity Management and Policy** at the University of Maryland Global Campus.
+Part 2 of 3 of my capstone for CSIA 485 at University of Maryland Global Campus. Previous: [Strategy and plan of action](https://github.com/edisonm86/Cybersecurity-Strategy-Plan-of-Action) · Next: [Board presentation](https://github.com/edisonm86/Summary-Presentation)
 
-Following the acquisition of Island Banking Services, this plan builds upon the previously developed strategy (Project 1) and outlines actionable steps for building a secure, compliant, and resilient IT infrastructure.
+**[Read the full report (PDF, 23 pages)](Implementation%20Plan.pdf)**
 
----
+Part 1 set the security strategy for PBI Financial Services (PBI-FS), a fictional subsidiary formed after its parent company bought a bankrupt bank. This part works out how to build it: which controls, in what order, and at what cost.
 
-## 📘 Overview
+## Scope
 
-**Project Focus**: Translating strategy into implementation  
-**Company**: Padgett-Beale Financial Services (PBI-FS)  
-**Scope**: Secure infrastructure for island-based operations (call center + transaction processing)  
-**Compliance**: BSA, GLBA, SOX, NIST CSF, ISO/IEC 27001, CIS Controls
+The plan covers the island call center and transaction processing: network, servers, staff training, monitoring, and backups. It leaves out the parent company's mainland systems, the bank systems that were seized and later returned by authorities, and customers' own devices.
 
----
+## Controls
 
-## 🎯 Project Goals
+**Baseline:** firewalls, IDS/IPS, MFA for privileged accounts, SIEM, EDR, encryption at rest and in transit, and least-privilege, role-based access.
 
-- Build secure, isolated systems for PBI-FS operations
-- Achieve compliance with U.S. financial laws and international security standards
-- Implement layered defenses against internal and external threats
-- Replace all legacy and compromised infrastructure from Island Banking Services
+**Compensatory:** security policies and awareness training, badge access, threat hunting, patch management, and security requirements in vendor contracts.
 
----
+Controls draw on NIST CSF v1.1, NIST SP 800-53 Rev. 5, CIS Controls v8.1, and ISO/IEC 27001 and 27002.
 
-## 📦 Scope
+## Rollout
 
-- ✅ **In-Scope**: Network, servers, call center systems, staff training, monitoring, and backups
-- ❌ **Out-of-Scope**: Mainland HQ systems, seized storage media, personal customer devices
+The plan follows the Vee life cycle model in seven phases:
 
----
+| Phase | Work |
+|---|---|
+| Planning | Scope, risk appetite, compliance mapping |
+| Requirements | Trace each requirement to a standard or legal obligation |
+| Design | Network segmentation and security architecture |
+| Development | Build the network, systems, and security tools |
+| Testing | Vulnerability scans, penetration tests, interoperability tests, compliance audits |
+| Deployment | Move call center and transaction systems into production |
+| Maintenance | Patching, monitoring, incident response |
 
-## 🛠️ Implementation Frameworks Used
+## First-year budget
 
-- 🏛 **NIST Cybersecurity Framework (CSF v1.1)**
-- 📚 **NIST SP 800-53 Rev. 5**
-- 🧰 **CIS Controls v8.1**
-- 🔐 **ISO/IEC 27001 & 27002**
-- 🔄 **System Development Life Cycle (SDLC – Vee Model)**
+| Item | Estimate |
+|---|---|
+| Personnel | $521,000 |
+| Technology | $370,000 |
+| Training and consulting | $98,000 |
+| Contingency | $100,000 |
+| **Total** | **about $1.09 million** |
 
----
+After the first year, running costs are estimated at $300,000 to $400,000 a year. The report lists the salary and pricing sources behind these figures.
 
-## 🧱 Key Components
+## Target architecture
 
-### 🔐 Baseline Security Controls
-
-- Firewalls, IDS/IPS
-- MFA for all privileged users
-- SIEM & EDR deployment
-- Data encryption at rest and in transit
-- Role-based access & least privilege
-
-### 🧰 Compensatory Controls
-
-- Security awareness training (CanIPhish)
-- Physical security & badge access
-- Threat hunting & patch management
-- Vendor risk oversight
+Public-facing services sit in a dual-firewall DMZ, and internal zones separate the call center, admin systems, data storage, and management interfaces. Remote access requires VPN and MFA. The full diagram is near the end of the report.
 
 ---
 
-## 🗓️ Implementation Phases
+Edison Maniwang · [LinkedIn](https://www.linkedin.com/in/edisonmaniwang)
 
-| Phase         | Highlights                                                                |
-|---------------|---------------------------------------------------------------------------|
-| Planning      | Define scope, risk appetite, initial compliance mapping                   |
-| Requirements  | Trace requirements to ISO, NIST, and legal obligations                    |
-| Design        | Segment network zones, define secure architecture                         |
-| Development   | Procure/install systems & tools (NGFWs, EDR, MFA)                         |
-| Testing       | Vulnerability scans, red teaming, interoperability & compliance audits    |
-| Deployment    | Launch call center & transaction systems under secured infrastructure     |
-| Maintenance   | Patch management, monitoring, and incident response readiness             |
-
----
-
-## 💰 Budget Breakdown (Year 1)
-
-- **Personnel**: ~$521,000  
-  (e.g. Cybersecurity Architect, Analysts, Compliance Officer, Trainers)
-- **Technology**: ~$370,000  
-  (e.g. NGFWs, EDR, SIEM, MFA, Secure backups, Patch mgmt)
-- **Training & Consulting**: ~$98,000  
-- **Contingency Fund**: ~$100,000  
-**📊 Total Estimate**: ~$1.09 million
-
-Ongoing annual costs: ~$300,000–$400,000
-
----
-
-## 🖥️ Future-State Architecture (To-Be)
-
-See Implementation Plan full report under 'Files'
-
-- Segmented DMZ, Finance, HR, and Admin zones
-- Enforced RBAC and VPN-only remote access
-- SIEM-backed monitoring and DLP enforcement
-- MFA, WPA3 Wi-Fi, secure email gateways
-- Redundant on-prem servers and secure cloud integration
-
----
-
-## ✅ Milestones
-
-- [x] Risk register + requirements complete  
-- [x] Legacy systems decommissioned  
-- [x] Governance & staff training deployed  
-- [x] SIEM + EDR integrated  
-- [x] Internal audit complete  
-- [x] ISO/IEC 27001 readiness confirmed
-
----
-
-## 📁 Files
-
-- [Implementation Plan.pdf](https://github.com/edisonm86/Implementation-Plan/blob/92d5cacc665fda52c46af642b2aebc8ead62088a/Implementation%20Plan.pdf): Full report
-
----
-
-## 📝 Author
-
-**Edison Maniwang**  
-B.S. in Cybersecurity Management & Policy  
-[LinkedIn](https://www.linkedin.com/in/edisonmaniwang) | [Credly Security+](https://www.credly.com/badges/6870d092-d469-4c43-a4d2-5378cd4adf0a/linked_in_profile)
-
----
-
-> _This project is an academic simulation. All scenarios, companies, and names are fictional unless otherwise cited._
+*Academic project. The companies and scenario are fictional.*
